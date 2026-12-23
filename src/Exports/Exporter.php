@@ -273,7 +273,16 @@ abstract class Exporter
      */
     public function makeXlsxRow(array $values, ?Style $style = null): Row
     {
-        return Row::fromValues($values, $style);
+        if (! $style instanceof Style) {
+            return Row::fromValues($values);
+        }
+
+        // OpenSpout v5 applies cell styles via `Row::fromValuesWithStyle()`, while v4 takes a row style in `Row::fromValues()`.
+        if (method_exists(Row::class, 'fromValuesWithStyle')) { /** @phpstan-ignore function.alreadyNarrowedType, function.impossibleType */
+            return Row::fromValuesWithStyle($values, $style); /** @phpstan-ignore staticMethod.notFound */
+        }
+
+        return Row::fromValues($values, $style); /** @phpstan-ignore argument.type */
     }
 
     public function configureXlsxWriterAfterOpen(Writer $writer): Writer

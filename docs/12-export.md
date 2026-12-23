@@ -686,6 +686,11 @@ Filament reads and writes CSV using doubled double quotes inside quoted fields, 
 
 ## Customizing XLSX files
 
+> [!WARNING]
+> Filament allows both OpenSpout v4 and v5 (`^4.23 || ^5.16.1`). The examples below use the OpenSpout v4 API. With OpenSpout v5, entities and options are immutable and configured via constructor arguments or `with*()` methods, and styles are applied to cells (`Row::fromValuesWithStyle()` or `Cell::fromValue($value, $style)`). See the [OpenSpout v5 upgrade guide](https://github.com/openspout/openspout/blob/5.x/UPGRADE.md#upgrading-from-4x-to-50).
+>
+> If your exporter customizes XLSX files directly, explicitly require the OpenSpout major version your code targets in your application's `composer.json` (for example, `openspout/openspout: ^5.16.1`).
+
 ### Styling XLSX rows
 
 If you want to style the cells of the XLSX file, you may override the `getXlsxCellStyle()` method on the exporter class, returning an [OpenSpout `Style` object](https://github.com/openspout/openspout/blob/4.x/docs/documentation.md#styling):
